@@ -3,7 +3,9 @@
         $fmt = fn (int $n) => number_format($n, 0, ',', '.');
         $balance = $points['balance'];
         $redeemReward = $redeemId ? $rewards->firstWhere('id', $redeemId) : null;
-        $panelClass = fn (string $name) => $tab === $name ? '' : 'hidden md:block xl:hidden';
+        // Tab state lives only in data-active (set by server, updated by Alpine). Inactive panels are
+        // hidden on mobile and desktop, while tablet (md–xl) shows both sections stacked.
+        $panelClass = 'data-[active=false]:hidden md:data-[active=false]:block xl:data-[active=false]:hidden';
     @endphp
 
     <div x-data="{ tab: @js($tab) }"
@@ -17,9 +19,9 @@
                 @foreach (['verlauf' => 'Verlauf', 'belohnungen' => 'Belohnungen'] as $key => $label)
                     <button type="button" role="tab" id="tab-{{ $key }}" aria-controls="panel-{{ $key }}"
                             x-on:click="tab = '{{ $key }}'; history.replaceState(null, '', '?tab={{ $key }}')"
-                            :aria-selected="(tab === '{{ $key }}').toString()" aria-selected="{{ $tab === $key ? 'true' : 'false' }}"
-                            :class="tab === '{{ $key }}' ? 'bg-orange text-on-orange' : 'text-text-2 hover:text-text'"
-                            class="min-h-12 rounded-2xl text-[16px] font-extrabold transition-colors {{ $tab === $key ? 'bg-orange text-on-orange' : 'text-text-2' }}">
+                            aria-selected="{{ $tab === $key ? 'true' : 'false' }}" :aria-selected="(tab === '{{ $key }}').toString()"
+                            class="min-h-12 rounded-2xl text-[16px] font-extrabold text-text-2 transition-colors hover:text-text
+                                   aria-selected:bg-orange aria-selected:text-on-orange aria-selected:hover:text-on-orange">
                         {{ $label }}
                     </button>
                 @endforeach
@@ -27,8 +29,8 @@
         </div>
 
         {{-- ===================== Verlauf ===================== --}}
-        <section id="panel-verlauf" role="tabpanel" aria-labelledby="tab-verlauf" class="mt-5 {{ $panelClass('verlauf') }}"
-                 :class="tab === 'verlauf' ? '' : 'hidden md:block xl:hidden'">
+        <section id="panel-verlauf" role="tabpanel" aria-labelledby="tab-verlauf" class="mt-5 {{ $panelClass }}"
+                 data-active="{{ $tab === 'verlauf' ? 'true' : 'false' }}" :data-active="(tab === 'verlauf').toString()">
             <h2 class="sr-only">Verlauf</h2>
             <div class="grid grid-cols-2 gap-3 xl:grid-cols-4 xl:gap-4">
                 <x-stat-tile label="Diese Woche" :value="$thisWeek['minutes']" unit="Min." tone="green"
@@ -95,8 +97,8 @@
         </section>
 
         {{-- ===================== Belohnungen ===================== --}}
-        <section id="panel-belohnungen" role="tabpanel" aria-labelledby="tab-belohnungen" class="mt-5 md:mt-8 xl:mt-5 {{ $panelClass('belohnungen') }}"
-                 :class="tab === 'belohnungen' ? '' : 'hidden md:block xl:hidden'">
+        <section id="panel-belohnungen" role="tabpanel" aria-labelledby="tab-belohnungen" class="mt-5 md:mt-8 xl:mt-5 {{ $panelClass }}"
+                 data-active="{{ $tab === 'belohnungen' ? 'true' : 'false' }}" :data-active="(tab === 'belohnungen').toString()">
             <h2 class="sr-only">Belohnungen</h2>
             <div class="grid items-start gap-4 md:grid-cols-[1fr_1.2fr] xl:gap-5">
                 <div class="grid gap-4">

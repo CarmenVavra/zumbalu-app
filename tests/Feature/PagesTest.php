@@ -71,6 +71,33 @@ class PagesTest extends TestCase
             ->assertSee('+4');
     }
 
+    public function test_progress_tabs_keep_their_state_in_attributes_only(): void
+    {
+        // Regression: static state classes next to Alpine :class were never removed,
+        // so after switching tabs both buttons stayed orange and both panels hidden.
+        $user = User::factory()->create();
+
+        $response = $this->actingAs($user)->get(route('progress', ['tab' => 'belohnungen']));
+
+        $state = fn (string $attr, bool $active, string $tab) => sprintf(
+            '%1$s="%2$s" :%1$s="(tab === \'%3$s\').toString()"',
+            $attr,
+            $active ? 'true' : 'false',
+            $tab,
+        );
+
+        $response->assertOk()
+            ->assertSee('id="tab-belohnungen"', false)
+            ->assertSee($state('aria-selected', true, 'belohnungen'), false)
+            ->assertSee($state('aria-selected', false, 'verlauf'), false)
+            ->assertSee($state('data-active', true, 'belohnungen'), false)
+            ->assertSee($state('data-active', false, 'verlauf'), false)
+            ->assertDontSee(':class="tab ===', false);
+
+        $this->actingAs($user)->get(route('progress'))
+            ->assertSee($state('data-active', true, 'verlauf'), false);
+    }
+
     public function test_seeded_demo_app_renders_all_main_pages(): void
     {
         $this->seed(DatabaseSeeder::class);
