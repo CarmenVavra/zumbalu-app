@@ -19,7 +19,7 @@
 </a>
 
 {{-- Tablet rail (md) / Desktop sidebar (xl) --}}
-<aside class="fixed inset-y-0 left-0 z-30 hidden w-24 flex-col border-r border-line bg-surface md:flex xl:w-[248px]">
+<aside class="fixed inset-y-0 left-0 z-30 hidden w-24 flex-col overflow-y-auto border-r border-line bg-surface md:flex xl:w-[248px]">
     <div class="flex h-24 items-center justify-center xl:justify-start xl:px-6">
         <a href="{{ route('today') }}" class="rounded-2xl" aria-label="Zumbalu – zur Startseite">
             <span class="xl:hidden"><x-logo size="md" :mark-only="true" /></span>
@@ -68,6 +68,11 @@
                 <button type="submit" class="btn-outline w-full">Abmelden</button>
             </form>
         </div>
+        {{-- Legal links live here on tablet/desktop so the content area needs no footer --}}
+        <nav aria-label="Rechtliches" class="mt-2 flex flex-col items-center text-[12.5px] text-muted xl:flex-row xl:justify-center xl:gap-4">
+            <a href="{{ route('legal.imprint') }}" class="inline-flex min-h-11 items-center px-1 hover:text-text xl:min-h-10">Impressum</a>
+            <a href="{{ route('legal.privacy') }}" class="inline-flex min-h-11 items-center px-1 hover:text-text xl:min-h-10">Datenschutz</a>
+        </nav>
     </div>
 </aside>
 
@@ -103,11 +108,12 @@
     </div>
 </header>
 
-<main id="main" class="pb-[120px] md:pb-10 md:pl-24 xl:pl-[248px]" tabindex="-1">
+<main id="main" class="pb-[120px] md:pb-8 md:pl-24 xl:pl-[248px]" tabindex="-1">
     <div class="mx-auto w-full max-w-[1280px] px-5 pt-3 md:px-6 md:pt-8 xl:px-10 xl:pt-9">
         {{ $slot }}
     </div>
-    <footer class="mx-auto mt-10 flex max-w-[1280px] flex-wrap gap-x-5 gap-y-1 px-5 text-[13px] text-muted md:px-6 xl:px-10">
+    {{-- Mobile only: on tablet/desktop the legal links sit in the side navigation --}}
+    <footer class="mx-auto mt-8 flex max-w-[1280px] flex-wrap gap-x-5 gap-y-1 px-5 text-[13px] text-muted md:hidden">
         <a href="{{ route('legal.imprint') }}" class="inline-flex min-h-11 items-center hover:text-text">Impressum</a>
         <a href="{{ route('legal.privacy') }}" class="inline-flex min-h-11 items-center hover:text-text">Datenschutz</a>
     </footer>
