@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\AccountController;
 use App\Http\Controllers\Auth\LoginController;
 use App\Http\Controllers\Auth\NewPasswordController;
 use App\Http\Controllers\Auth\PasswordResetLinkController;
@@ -45,6 +46,12 @@ Route::middleware('guest')->group(function () {
 */
 Route::middleware('auth')->group(function () {
     Route::post('abmelden', [LoginController::class, 'destroy'])->name('logout');
+
+    // Konto & Passwort ändern
+    Route::get('konto', [AccountController::class, 'edit'])->name('account.edit');
+    Route::put('konto/passwort', [AccountController::class, 'updatePassword'])
+        ->middleware('throttle:6,1')
+        ->name('account.password');
 
     // Heute (Coach)
     Route::get('/', TodayController::class)->name('today');

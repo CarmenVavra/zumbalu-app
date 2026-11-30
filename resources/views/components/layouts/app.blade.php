@@ -46,7 +46,10 @@
         {{-- Rail: avatar + logout --}}
         <form method="POST" action="{{ route('logout') }}" class="flex flex-col items-center gap-1.5 xl:hidden">
             @csrf
-            <span class="grid size-11 place-items-center rounded-full bg-orange-tint font-extrabold text-orange-text" aria-hidden="true">{{ $user->initial() }}</span>
+            <a href="{{ route('account.edit') }}" class="grid size-11 place-items-center rounded-full bg-orange-tint font-extrabold text-orange-text hover:brightness-125"
+               @if (request()->routeIs('account.*')) aria-current="page" @endif>
+                <span aria-hidden="true">{{ $user->initial() }}</span><span class="sr-only">Konto &amp; Passwort</span>
+            </a>
             <button type="submit" class="min-h-11 rounded-xl px-2 text-[12.5px] font-bold text-text-2 hover:text-text">Abmelden</button>
         </form>
         {{-- Sidebar: user card --}}
@@ -58,7 +61,9 @@
                     <p class="truncate text-[13px] text-muted">{{ $user->email }}</p>
                 </div>
             </div>
-            <form method="POST" action="{{ route('logout') }}" class="mt-3">
+            <a href="{{ route('account.edit') }}" class="mt-3 flex min-h-11 items-center justify-center rounded-xl text-[14px] font-bold text-orange-text hover:bg-surface-2"
+               @if (request()->routeIs('account.*')) aria-current="page" @endif>Passwort ändern</a>
+            <form method="POST" action="{{ route('logout') }}" class="mt-1">
                 @csrf
                 <button type="submit" class="btn-outline w-full">Abmelden</button>
             </form>
@@ -83,6 +88,9 @@
             <p class="truncate px-2 text-[15px] font-extrabold">{{ $user->name }}</p>
             <p class="truncate px-2 text-[13px] text-muted">{{ $user->email }}</p>
             <div class="my-3 h-px bg-line-soft"></div>
+            <a href="{{ route('account.edit') }}" class="flex min-h-11 items-center gap-2 rounded-xl px-2 text-[15px] font-bold text-text hover:bg-surface-2">
+                <x-icon name="lock" :size="18" /> Passwort ändern
+            </a>
             <a href="{{ route('legal.imprint') }}" class="flex min-h-11 items-center rounded-xl px-2 text-[15px] text-text-2 hover:bg-surface-2">Impressum</a>
             <a href="{{ route('legal.privacy') }}" class="flex min-h-11 items-center rounded-xl px-2 text-[15px] text-text-2 hover:bg-surface-2">Datenschutz</a>
             <form method="POST" action="{{ route('logout') }}" class="mt-2">
