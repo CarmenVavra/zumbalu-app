@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<div style="display:flex;gap:10px;width:100%" role="radiogroup" aria-label="Stimmung heute">
+  <sc-for list="{{ chips }}" as="c" hint-placeholder-count="2">
+    <div role="radio" style="flex:1;display:flex;align-items:center;gap:12px;min-height:56px;padding:8px 14px;box-sizing:border-box;border-radius:18px;background:{{ c.bg }};border:2px solid {{ c.border }};color:{{ c.fg }}">
+      <div style="display:flex;align-items:flex-end;gap:3px;height:22px;flex:none"><sc-for list="{{ c.bars }}" as="b" hint-placeholder-count="3"><div style="width:6px;height:{{ b.h }}px;border-radius:3px;background:{{ b.c }}"></div></sc-for></div>
+      <span style="font-size:15px;font-weight:800;line-height:1.2">{{ c.label }}</span>
+    </div>
+  </sc-for>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script>
+class Component extends DCLogic {
+  renderVals() {
+    const m = this.props.mood || 'high';
+    const mk = (id, label, n, on, bg, bd, fg) => ({
+      label, bg: on ? bg : '#FFFFFF', border: on ? bd : '#E2D9D0', fg: on ? fg : '#2A211C',
+      bars: [0, 1, 2].map(i => ({ h: 8 + i * 6, c: i < n ? (on ? fg : '#8F8378') : (on ? 'rgba(0,0,0,0.14)' : '#E2D9D0') }))
+    });
+    return { chips: [mk('low', 'Heute wenig Energie', 1, m === 'low', '#E4F1EA', '#4A9373', '#2D6A51'), mk('high', 'Heute geht’s rund', 3, m === 'high', '#FCE9E3', '#D6402A', '#A92E1B')] };
+  }
+}
+</script>
+</body>
+</html>

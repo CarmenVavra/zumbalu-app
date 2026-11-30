@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<meta name="design_doc_mode" content="canvas">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>body{margin:0;background:#EFEBE5;font-family:'Figtree',system-ui,sans-serif;color:#2A211C;-webkit-font-smoothing:antialiased}a{color:#A92E1B}a:hover{color:#7C2111}</style>
+</helmet>
+
+<section id="intro" style="padding:56px 56px 44px;border-bottom:1px solid rgba(42,33,28,0.12);display:flex;flex-direction:column;gap:28px">
+  <div style="display:flex;align-items:flex-end;justify-content:space-between;gap:40px;flex-wrap:wrap">
+    <div style="display:flex;flex-direction:column;gap:14px;max-width:760px">
+      <dc-import name="ZLogo" size="lg" hint-size="260px,72px"></dc-import>
+      <h1 style="margin:0;font-size:44px;line-height:1.05;font-weight:800;letter-spacing:-0.03em">UI-Mockups · Zumba-Coach als PWA</h1>
+      <p style="margin:0;font-size:18px;line-height:1.5;color:#6B5F57;text-wrap:pretty">Alle Kernscreens in Mobil (390×844), Tablet (768×1024) und Desktop (1440×900). Oberfläche komplett auf Deutsch. Reihenfolge folgt dem Nutzerfluss: A Anmeldung → F Fortschritt &amp; Belohnungen.</p>
+    </div>
+    <div style="display:flex;gap:10px;flex-wrap:wrap;font-size:13px;font-weight:700">
+      <a href="#a" style="padding:8px 14px;border-radius:99px;background:#fff;text-decoration:none">A Anmeldung</a><a href="#b" style="padding:8px 14px;border-radius:99px;background:#fff;text-decoration:none">B Heute</a><a href="#c" style="padding:8px 14px;border-radius:99px;background:#fff;text-decoration:none">C Timer</a><a href="#d" style="padding:8px 14px;border-radius:99px;background:#fff;text-decoration:none">D Geschafft</a><a href="#e" style="padding:8px 14px;border-radius:99px;background:#fff;text-decoration:none">E DVD-Katalog</a><a href="#f" style="padding:8px 14px;border-radius:99px;background:#fff;text-decoration:none">F Fortschritt</a>
+    </div>
+  </div>
+  <div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;max-width:1500px">
+    <div style="background:#fff;border-radius:22px;padding:22px;display:flex;flex-direction:column;gap:10px;font-size:15px;line-height:1.5;color:#4A3F38">
+      <span style="font-size:12.5px;font-weight:800;letter-spacing:0.08em;text-transform:uppercase;color:#A92E1B">Annahmen &amp; Entscheidungen</span>
+      <div>Korall = Handlung, Gold = Punkte &amp; Belohnungen, Salbei = geschaffte Minuten. Schwierigkeit zeigt Punkte + Text, nie nur Farbe.</div>
+      <div>Keine „verpassten Tage“: Pausen und Rückgänge erscheinen neutral grau, nie rot. Rückkehr nach Pause wird herzlich begrüßt.</div>
+      <div>Der Vorschlag wächst in kleinen Schritten (+1 bis +3 Min.) und erklärt immer das Warum.</div>
+      <div>Tweaks: Stimmung (wenig Energie / geht’s rund) und „Willkommen zurück“ verändern alle Heute-Screens.</div>
+    </div>
+    <div style="background:#fff;border-radius:22px;padding:22px;display:flex;flex-direction:column;gap:14px">
+      <span style="font-size:12.5px;font-weight:800;letter-spacing:0.08em;text-transform:uppercase;color:#A92E1B">Farben</span>
+      <div style="display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;font-size:12.5px;font-weight:600;color:#4A3F38">
+        <div style="display:flex;flex-direction:column;gap:5px"><div style="height:44px;border-radius:12px;background:#FAF8F5;border:1px solid #ECE6DF"></div>Creme<br>#FAF8F5</div>
+        <div style="display:flex;flex-direction:column;gap:5px"><div style="height:44px;border-radius:12px;background:#2A211C"></div>Tinte<br>#2A211C</div>
+        <div style="display:flex;flex-direction:column;gap:5px"><div style="height:44px;border-radius:12px;background:#D6402A"></div>Korall<br>#D6402A</div>
+        <div style="display:flex;flex-direction:column;gap:5px"><div style="height:44px;border-radius:12px;background:#FCE9E3"></div>Korall hell<br>#FCE9E3</div>
+        <div style="display:flex;flex-direction:column;gap:5px"><div style="height:44px;border-radius:12px;background:#F0A92E"></div>Gold<br>#F0A92E</div>
+        <div style="display:flex;flex-direction:column;gap:5px"><div style="height:44px;border-radius:12px;background:#835400"></div>Gold dunkel<br>#835400</div>
+        <div style="display:flex;flex-direction:column;gap:5px"><div style="height:44px;border-radius:12px;background:#4A9373"></div>Salbei<br>#4A9373</div>
+        <div style="display:flex;flex-direction:column;gap:5px"><div style="height:44px;border-radius:12px;background:#B02A3B"></div>Beere (Löschen)<br>#B02A3B</div>
+      </div>
+      <span style="font-size:12.5px;font-weight:800;letter-spacing:0.08em;text-transform:uppercase;color:#A92E1B;margin-top:4px">Typografie</span>
+      <div style="font-size:15px;color:#4A3F38;line-height:1.5"><b style="font-size:20px;color:#2A211C">Figtree</b> 400–800, <span style="font-variant-numeric:tabular-nums;font-weight:700">tabular-nums</span> für Timer, Minuten und Punkte. Hier per Google Fonts geladen – im Laravel-Projekt als WOFF2 selbst hosten.</div>
+    </div>
+    <div style="background:#fff;border-radius:22px;padding:22px;display:flex;flex-direction:column;gap:10px;font-size:15px;line-height:1.5;color:#4A3F38">
+      <span style="font-size:12.5px;font-weight:800;letter-spacing:0.08em;text-transform:uppercase;color:#A92E1B">Bausteine (Blade-Komponenten)</span>
+      <div><b>Navigation:</b> Bottom-Nav (Mobil), Rail (Tablet), Sidebar (Desktop)</div>
+      <div><b>Zählen:</b> Timer-Ring, Minuten-Chart, Session-Zeile, Fortschrittsbalken</div>
+      <div><b>Inhalte:</b> Schwierigkeits-Badge, DVD-Karte (Zeile/Karte), Belohnungs-Karte, Vorschlags-Karte</div>
+      <div><b>Overlays:</b> Bottom-Sheet, Drawer, Bestätigungs-Dialog (nie <code>alert</code>/<code>confirm</code>)</div>
+      <div>Tippflächen ≥ 44 px, Text ≥ 12,5 px, Fließtext-Kontrast ≥ 4,5:1.</div>
+    </div>
+  </div>
+</section>
+
+<section id="a" style="padding:48px 56px 44px;border-bottom:1px solid rgba(42,33,28,0.12);display:flex;flex-direction:column;gap:32px">
+  <div style="display:flex;align-items:baseline;gap:12px"><span style="font:700 12px ui-monospace,Menlo,monospace;padding:4px 9px;background:#2A211C;color:#fff;border-radius:5px">A</span><h2 style="margin:0;font-size:26px;font-weight:800;letter-spacing:-0.02em">Anmeldung &amp; Passwort vergessen</h2></div>
+  <div style="display:flex;gap:32px;align-items:flex-start;flex-wrap:wrap">
+    <div id="A1" style="display:flex;flex-direction:column;gap:10px;flex:none">
+      <div style="display:flex;align-items:baseline;gap:8px;font-size:13px;color:#6B5F57"><span style="font:700 11px ui-monospace,Menlo,monospace;padding:3px 7px;background:rgba(42,33,28,0.09);border-radius:5px;color:#2A211C">A1</span><b style="color:#2A211C">Anmelden</b>Mobil 390×844</div>
+      <div style="position:relative;width:390px;height:844px;background:#FAF8F5;border-radius:36px;overflow:hidden;box-shadow:0 0 0 1px rgba(42,33,28,0.12),0 30px 60px -34px rgba(42,33,28,0.4);display:flex;align-items:center;justify-content:center;padding:24px;box-sizing:border-box">
+        <div style="position:absolute;right:-90px;top:-80px;width:300px;height:300px;border-radius:50%;background:#FCE9E3"></div><div style="position:absolute;left:-70px;bottom:-60px;width:240px;height:240px;border-radius:50%;background:#FDF1D6"></div><div style="position:absolute;right:30px;bottom:90px;width:70px;height:70px;border-radius:50%;background:#E4F1EA"></div>
+        <div style="position:relative;width:100%;display:flex;justify-content:center"><dc-import name="ZAuthCard" view="login" hint-size="342px,700px"></dc-import></div>
+      </div>
+    </div>
+    <div id="A2" style="display:flex;flex-direction:column;gap:10px;flex:none">
+      <div style="display:flex;align-items:baseline;gap:8px;font-size:13px;color:#6B5F57"><span style="font:700 11px ui-monospace,Menlo,monospace;padding:3px 7px;background:rgba(42,33,28,0.09);border-radius:5px;color:#2A211C">A2</span><b style="color:#2A211C">Anmelden · Fehler</b>Mobil</div>
+      <div style="position:relative;width:390px;height:844px;background:#FAF8F5;border-radius:36px;overflow:hidden;box-shadow:0 0 0 1px rgba(42,33,28,0.12),0 30px 60px -34px rgba(42,33,28,0.4);display:flex;align-items:center;justify-content:center;padding:24px;box-sizing:border-box">
+        <div style="position:absolute;right:-90px;top:-80px;width:300px;height:300px;border-radius:50%;background:#FCE9E3"></div><div style="position:absolute;left:-70px;bottom:-60px;width:240px;height:240px;border-radius:50%;background:#FDF1D6"></div><div style="position:absolute;right:30px;bottom:90px;width:70px;height:70px;border-radius:50%;background:#E4F1EA"></div>
+        <div style="position:relative;width:100%;display:flex;justify-content:center"><dc-import name="ZAuthCard" view="login-error" hint-size="342px,780px"></dc-import></div>
+      </div>
+    </div>
+    <div id="A3" style="display:flex;flex-direction:column;gap:10px;flex:none">
+      <div style="display:flex;align-items:baseline;gap:8px;font-size:13px;color:#6B5F57"><span style="font:700 11px ui-monospace,Menlo,monospace;padding:3px 7px;background:rgba(42,33,28,0.09);border-radius:5px;color:#2A211C">A3</span><b style="color:#2A211C">Passwort zurücksetzen</b>Mobil</div>
+      <div style="position:relative;width:390px;height:844px;background:#FAF8F5;border-radius:36px;overflow:hidden;box-shadow:0 0 0 1px rgba(42,33,28,0.12),0 30px 60px -34px rgba(42,33,28,0.4);display:flex;align-items:center;justify-content:center;padding:24px;box-sizing:border-box">
+        <div style="position:absolute;right:-90px;top:-80px;width:300px;height:300px;border-radius:50%;background:#FCE9E3"></div><div style="position:absolute;left:-70px;bottom:-60px;width:240px;height:240px;border-radius:50%;background:#FDF1D6"></div><div style="position:absolute;right:30px;bottom:90px;width:70px;height:70px;border-radius:50%;background:#E4F1EA"></div>
+        <div style="position:relative;width:100%;display:flex;justify-content:center"><dc-import name="ZAuthCard" view="forgot" hint-size="342px,600px"></dc-import></div>
+      </div>
+    </div>
+    <div id="A4" style="display:flex;flex-direction:column;gap:10px;flex:none">
+      <div style="display:flex;align-items:baseline;gap:8px;font-size:13px;color:#6B5F57"><span style="font:700 11px ui-monospace,Menlo,monospace;padding:3px 7px;background:rgba(42,33,28,0.09);border-radius:5px;color:#2A211C">A4</span><b style="color:#2A211C">Bestätigung</b>Mobil</div>
+      <div style="position:relative;width:390px;height:844px;background:#FAF8F5;border-radius:36px;overflow:hidden;box-shadow:0 0 0 1px rgba(42,33,28,0.12),0 30px 60px -34px rgba(42,33,28,0.4);display:flex;align-items:center;justify-content:center;padding:24px;box-sizing:border-box">
+        <div style="position:absolute;right:-90px;top:-80px;width:300px;height:300px;border-radius:50%;background:#FCE9E3"></div><div style="position:absolute;left:-70px;bottom:-60px;width:240px;height:240px;border-radius:50%;background:#FDF1D6"></div><div style="position:absolute;right:30px;bottom:90px;width:70px;height:70px;border-radius:50%;background:#E4F1EA"></div>
+        <div style="position:relative;width:100%;display:flex;justify-content:center"><dc-import name="ZAuthCard" view="sent" hint-size="342px,640px"></dc-import></div>
+      </div>
+    </div>
+    <div id="A5" style="display:flex;flex-direction:column;gap:10px;flex:none">
+      <div style="display:flex;align-items:baseline;gap:8px;font-size:13px;color:#6B5F57"><span style="font:700 11px ui-monospace,Menlo,monospace;padding:3px 7px;background:rgba(42,33,28,0.09);border-radius:5px;color:#2A211C">A5</span><b style="color:#2A211C">Neues Passwort</b>Mobil · optional</div>
+      <div style="position:relative;width:390px;height:844px;background:#FAF8F5;border-radius:36px;overflow:hidden;box-shadow:0 0 0 1px rgba(42,33,28,0.12),0 30px 60px -34px rgba(42,33,28,0.4);display:flex;align-items:center;justify-content:center;padding:24px;box-sizing:border-box">
+        <div style="position:absolute;right:-90px;top:-80px;width:300px;height:300px;border-radius:50%;background:#FCE9E3"></div><div style="position:absolute;left:-70px;bottom:-60px;width:240px;height:240px;border-radius:50%;background:#FDF1D6"></div><div style="position:absolute;right:30px;bottom:90px;width:70px;height:70px;border-radius:50%;background:#E4F1EA"></div>
+        <div style="position:relative;width:100%;display:flex;justify-content:center"><dc-import name="ZAuthCard" view="reset" hint-size="342px,700px"></dc-import></div>
+      </div>
+    </div>
+  </div>
+  <div style="display:flex;gap:40px;align-items:flex-start;flex-wrap:wrap">
+    <div id="A6" style="display:flex;flex-direction:column;gap:10px;flex:none">
+      <div style="display:flex;align-items:baseline;gap:8px;font-size:13px;color:#6B5F57"><span style="font:700 11px ui-monospace,Menlo,monospace;padding:3px 7px;background:rgba(42,33,28,0.09);border-radius:5px;color:#2A211C">A6</span><b style="color:#2A211C">Anmelden</b>Tablet 768×1024</div>
+      <div style="position:relative;width:768px;height:1024px;background:#FAF8F5;border-radius:28px;overflow:hidden;box-shadow:0 0 0 1px rgba(42,33,28,0.12),0 30px 60px -34px rgba(42,33,28,0.4);display:flex;align-items:center;justify-content:center;box-sizing:border-box">
+        <div style="position:absolute;right:-120px;top:-110px;width:460px;height:460px;border-radius:50%;background:#FCE9E3"></div><div style="position:absolute;left:-100px;bottom:-90px;width:380px;height:380px;border-radius:50%;background:#FDF1D6"></div><div style="position:absolute;left:90px;top:130px;width:90px;height:90px;border-radius:50%;background:#E4F1EA"></div>
+        <div style="position:relative;width:100%;display:flex;justify-content:center"><dc-import name="ZAuthCard" view="login" hint-size="440px,700px"></dc-import></div>
+      </div>
+    </div>
+    <div id="A7" style="display:flex;flex-direction:column;gap:10px;flex:none">
+      <div style="display:flex;align-items:baseline;gap:8px;font-size:13px;color:#6B5F57"><span style="font:700 11px ui-monospace,Menlo,monospace;padding:3px 7px;background:rgba(42,33,28,0.09);border-radius:5px;color:#2A211C">A7</span><b style="color:#2A211C">Anmelden</b>Desktop 1440×900</div>
+      <div style="position:relative;width:1440px;height:900px;background:#FAF8F5;border-radius:16px;overflow:hidden;box-shadow:0 0 0 1px rgba(42,33,28,0.12),0 30px 60px -34px rgba(42,33,28,0.4);display:flex;align-items:center;justify-content:center;box-sizing:border-box">
+        <div style="position:absolute;right:-140px;top:-160px;width:620px;height:620px;border-radius:50%;background:#FCE9E3"></div><div style="position:absolute;left:-120px;bottom:-200px;width:560px;height:560px;border-radius:50%;background:#FDF1D6"></div><div style="position:absolute;left:230px;top:150px;width:110px;height:110px;border-radius:50%;background:#E4F1EA"></div><div style="position:absolute;right:260px;bottom:120px;width:70px;height:70px;border-radius:50%;background:#E4F1EA"></div>
+        <div style="position:relative;width:100%;display:flex;justify-content:center"><dc-import name="ZAuthCard" view="login" hint-size="440px,700px"></dc-import></div>
+      </div>
+    </div>
+  </div>
+</section>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{&quot;mood&quot;:{&quot;editor&quot;:&quot;enum&quot;,&quot;default&quot;:&quot;high&quot;,&quot;tsType&quot;:&quot;'high' | 'low'&quot;,&quot;options&quot;:[&quot;high&quot;,&quot;low&quot;],&quot;section&quot;:&quot;Heute&quot;},&quot;welcomeBack&quot;:{&quot;editor&quot;:&quot;boolean&quot;,&quot;default&quot;:false,&quot;tsType&quot;:&quot;boolean&quot;,&quot;section&quot;:&quot;Heute&quot;}}">
+class Component extends DCLogic {
+  renderVals() {
+    const mood = this.props.mood === 'low' ? 'low' : 'high', back = !!this.props.welcomeBack;
+    const D = [
+      { title: 'Salsa Party', dvd: 'DVD 1 · Track 3', level: 'mittel', mins: 18, sessions: 10, last: 14, desc: 'Salsa- und Merengue-Schritte, die Choreo baut sich langsam auf.', note: 'Choreo-Fokus ab Minute 4' },
+      { title: 'Merengue Mix', dvd: 'DVD 1 · Track 5', level: 'mittel', mins: 15, sessions: 7, last: 11, desc: 'Klare Grundschritte und viel Schwung für gute Laune.', note: 'Hüfte nicht vergessen' },
+      { title: 'Reggaeton Burn', dvd: 'DVD 2 · Track 2', level: 'power', mins: 22, sessions: 4, last: 12, desc: 'Intensive Choreo, die Beine und Bauch fordert.', note: 'Wasser bereitstellen' },
+      { title: 'Latin Warm-up Flow', dvd: 'DVD 1 · Track 1', level: 'locker', mins: 10, sessions: 12, last: 8, desc: 'Sanftes Aufwärmen, perfekt zum Reinkommen.', note: 'Arme locker, einfach reinkommen' },
+      { title: 'Cumbia Cooldown', dvd: 'DVD 2 · Track 6', level: 'locker', mins: 8, sessions: 15, last: 6, desc: 'Ruhiger Ausklang mit viel Dehnung.', note: 'Gut für den Abend' },
+      { title: 'Bachata Sway', dvd: 'DVD 3 · Track 4', level: 'mittel', mins: 16, sessions: 3, last: 7, desc: 'Weiche Hüftbewegungen im Paartanz-Stil.', note: 'Langsam anfangen, dann steigern' },
+      { title: 'Samba Express', dvd: 'DVD 3 · Track 1', level: 'power', mins: 25, sessions: 2, last: 9, desc: 'Schnelle Schritte, große Choreo, maximale Energie.', note: 'Erst nach dem Aufwärmen' }
+    ];
+    const R = [
+      { title: 'Spezial-Kaffee / Snack', cost: '200 Pkt.', state: 'ready' },
+      { title: 'Neues Workout-Top oder ätherisches Öl', cost: '800 Pkt.', state: 'saving', have: '600', pct: 75, remain: 200 },
+      { title: 'Entspannter Abend ohne Pflichten', cost: '1.500 Pkt.', state: 'saving', have: '600', pct: 40, remain: 900 }
+    ];
+    return {
+      mood, greet: back ? 'Schön, dass du wieder da bist, Lena' : 'Hallo Lena',
+      line: back ? 'Kein Stress – wir starten ganz entspannt. Jede Minute zählt.' : mood === 'low' ? 'Ein kleiner Tanz reicht heute völlig.' : 'Schön, dass du da bist – lass uns Schwung holen!',
+      dvds4: D.slice(0, 4), dvds6: D.slice(0, 6), rewards: R, dvdsAll: D
+    };
+  }
+}
+</script>
+</body>
+</html>

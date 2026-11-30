@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<div style="background:#272727;border:1px solid #383838;border-radius:22px;padding:16px;display:flex;flex-direction:column;gap:12px;box-sizing:border-box;width:100%;height:100%">
+  <div style="display:flex;gap:14px;align-items:center">
+    <div style="width:48px;height:48px;border-radius:50%;background:#413D1E;color:#FFE400;display:flex;align-items:center;justify-content:center;flex:none"><dc-import name="ZIcon" kind="gift" size="24" hint-size="24px,24px"></dc-import></div>
+    <div style="flex:1;min-width:0"><div style="font-size:16.5px;font-weight:800;line-height:1.25;color:#F4F4F2">{{ item.title }}</div><div style="font-size:14.5px;font-weight:700;color:#FFE400;font-variant-numeric:tabular-nums;margin-top:2px">{{ item.cost }}</div></div>
+    <div style="min-height:44px;display:flex;align-items:center;padding:0 8px;font-size:14px;font-weight:700;color:#FF8A5C">Bearbeiten</div>
+  </div>
+  <sc-if value="{{ ready }}" hint-placeholder-val="{{ false }}">
+    <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:auto"><span style="padding:5px 11px;border-radius:99px;background:#243C32;color:#5FD6A0;font-size:13px;font-weight:700">Jetzt einlösbar</span><div style="height:46px;padding:0 22px;border-radius:15px;background:#FF652F;color:#1B1B1B;font-size:15.5px;font-weight:800;display:flex;align-items:center">Einlösen</div></div>
+  </sc-if>
+  <sc-if value="{{ saving }}" hint-placeholder-val="{{ false }}">
+    <div style="display:flex;flex-direction:column;gap:6px;margin-top:auto"><div style="height:10px;border-radius:5px;background:#413D1E"><div style="height:10px;border-radius:5px;background:#FFE400;width:{{ item.pct }}%"></div></div><div style="display:flex;justify-content:space-between;font-size:13.5px;color:#A8A8A8;font-variant-numeric:tabular-nums"><span>{{ item.have }} / {{ item.cost }}</span><span>noch {{ item.remain }} Pkt.</span></div></div>
+  </sc-if>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script>
+class Component extends DCLogic {
+  renderVals() { const s = (this.props.item || {}).state; return { ready: s === 'ready', saving: s === 'saving' }; }
+}
+</script>
+</body>
+</html>

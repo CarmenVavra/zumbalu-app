@@ -1,0 +1,185 @@
+/* Figtree – self-hosted via @fontsource (bundled by Vite, no Google CDN request) */
+@import '@fontsource/figtree/400.css';
+@import '@fontsource/figtree/500.css';
+@import '@fontsource/figtree/600.css';
+@import '@fontsource/figtree/700.css';
+@import '@fontsource/figtree/800.css';
+
+@import 'tailwindcss';
+
+@source '../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php';
+@source '../../storage/framework/views/*.php';
+@source '../**/*.blade.php';
+@source '../**/*.js';
+
+/*
+ * Design tokens (dark theme = default). Every color is a CSS variable,
+ * so a light theme can be added later via :root[data-theme="light"].
+ */
+@theme {
+    --font-sans: 'Figtree', ui-sans-serif, system-ui, sans-serif;
+
+    --color-canvas: #111111;
+    --color-bg: #1b1b1b;
+    --color-surface: #272727;
+    --color-surface-2: #363636;
+    --color-line: #383838;
+    --color-line-soft: #363636;
+    --color-field: #4a4a4a;
+    --color-field-strong: #747474;
+
+    --color-text: #f4f4f2;
+    --color-text-2: #cfcfcf;
+    --color-muted: #a8a8a8;
+
+    --color-orange: #ff652f;
+    --color-orange-hover: #f05a25;
+    --color-orange-tint: #44302a;
+    --color-orange-text: #ff8a5c;
+    --color-on-orange: #1b1b1b;
+
+    --color-yellow: #ffe400;
+    --color-yellow-tint: #413d1e;
+
+    --color-green: #14a76c;
+    --color-green-tint: #243c32;
+    --color-green-text: #5fd6a0;
+
+    --color-red: #ff7a85;
+    --color-red-tint: #44272b;
+    --color-red-solid: #b02a3b;
+
+    --radius-card: 24px;
+    --radius-field: 15px;
+    --radius-btn: 17px;
+    --radius-dialog: 28px;
+
+    --shadow-primary: 0 10px 20px -10px rgba(255, 101, 47, 0.7);
+    --shadow-dialog: 0 30px 60px -20px rgba(0, 0, 0, 0.5);
+}
+
+@layer base {
+    html {
+        color-scheme: dark;
+        -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+        @apply bg-bg text-text font-sans antialiased;
+        font-size: 15px;
+    }
+
+    :focus-visible {
+        outline: 2px solid var(--color-orange);
+        outline-offset: 2px;
+    }
+
+    [x-cloak] {
+        display: none !important;
+    }
+}
+
+@utility tabular {
+    font-variant-numeric: tabular-nums;
+}
+
+@utility safe-bottom {
+    padding-bottom: max(26px, env(safe-area-inset-bottom));
+}
+
+@utility card {
+    @apply bg-surface border border-line rounded-[var(--radius-card)];
+}
+
+@utility btn {
+    @apply inline-flex items-center justify-center gap-2 font-bold text-[15px] rounded-[var(--radius-btn)] min-h-11 px-5 transition-colors duration-150 cursor-pointer select-none disabled:opacity-50 disabled:cursor-not-allowed;
+}
+
+@utility btn-primary {
+    @apply btn bg-orange text-on-orange hover:bg-orange-hover min-h-14 shadow-[var(--shadow-primary)];
+}
+
+@utility btn-soft {
+    @apply btn bg-orange-tint text-orange-text hover:brightness-110 min-h-14;
+}
+
+@utility btn-outline {
+    @apply btn border border-field bg-transparent text-text hover:bg-surface-2;
+}
+
+@utility btn-danger {
+    @apply btn bg-red-solid text-text hover:brightness-110 min-h-14;
+}
+
+@utility btn-ghost-danger {
+    @apply btn text-red hover:bg-red-tint;
+}
+
+@utility field {
+    @apply w-full rounded-[var(--radius-field)] border border-field bg-surface px-4 text-[16px] text-text placeholder:text-muted transition-colors hover:border-field-strong focus:border-orange focus:outline-none min-h-14;
+}
+
+@utility field-error {
+    @apply border-red;
+}
+
+@utility label {
+    @apply block text-[14px] font-bold text-text mb-2;
+}
+
+@utility chip {
+    @apply inline-flex items-center justify-center gap-2 rounded-full border border-field bg-transparent px-4 min-h-11 text-[14px] font-bold text-text-2 transition-colors hover:border-field-strong;
+}
+
+@utility chip-active {
+    @apply border-orange bg-orange-tint text-orange-text;
+}
+
+@utility eyebrow {
+    @apply text-[12.5px] font-extrabold uppercase tracking-[0.08em];
+}
+
+@utility h1 {
+    @apply text-[30px] md:text-[34px] font-extrabold tracking-[-0.025em] leading-[1.1];
+}
+
+@utility link {
+    @apply font-bold text-orange-text underline underline-offset-4 hover:text-orange;
+}
+
+/* Ring + reduced motion */
+.ring-progress {
+    transition: stroke-dashoffset 1s linear, stroke 0.3s ease;
+}
+
+@keyframes sheet-up {
+    from { transform: translateY(100%); }
+    to { transform: translateY(0); }
+}
+
+@keyframes drawer-in {
+    from { transform: translateX(100%); }
+    to { transform: translateX(0); }
+}
+
+@keyframes confetti-fall {
+    0% { transform: translateY(-12px) rotate(0deg); opacity: 0; }
+    20% { opacity: 1; }
+    100% { transform: translateY(26px) rotate(160deg); opacity: 1; }
+}
+
+.confetti > * {
+    animation: confetti-fall 1.2s ease-out both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+    }
+
+    .confetti {
+        display: none;
+    }
+}

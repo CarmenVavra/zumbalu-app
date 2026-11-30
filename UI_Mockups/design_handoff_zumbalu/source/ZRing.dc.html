@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<svg width="{{ size }}" height="{{ size }}" viewBox="0 0 100 100" fill="none" style="display:block;transform:rotate(-90deg)">
+  <circle cx="50" cy="50" r="{{ r }}" stroke="{{ track }}" stroke-width="{{ sw }}"></circle>
+  <circle cx="50" cy="50" r="{{ r }}" stroke="{{ color }}" stroke-width="{{ sw }}" stroke-linecap="round" stroke-dasharray="{{ dash }}" stroke-opacity="{{ op }}"></circle>
+  <circle cx="50" cy="50" r="{{ r }}" stroke="#FFE400" stroke-width="{{ sw }}" stroke-linecap="round" stroke-dasharray="{{ dashOver }}" stroke-opacity="{{ opOver }}"></circle>
+</svg>
+</x-dc>
+<script type="text/x-dc" data-dc-script>
+class Component extends DCLogic {
+  renderVals() {
+    const p = this.props, size = +p.size || 280, sw = ((+p.width) || 18) / size * 100, r = 50 - sw / 2, c = 2 * Math.PI * r;
+    const prog = Math.max(0, +p.progress || 0), a = Math.min(prog, 1) * c, o = Math.max(0, Math.min(prog - 1, 1)) * c;
+    return { size, sw, r, color: p.color || '#FF652F', track: p.track || '#363636', dash: a + ' ' + c, op: a > 0 ? 1 : 0, dashOver: o + ' ' + c, opOver: o > 0 ? 1 : 0 };
+  }
+}
+</script>
+</body>
+</html>

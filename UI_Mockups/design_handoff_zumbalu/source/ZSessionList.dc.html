@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<div style="display:flex;flex-direction:column;width:100%">
+  <sc-for list="{{ rows }}" as="s" hint-placeholder-count="3">
+    <div style="display:grid;grid-template-columns:62px minmax(0,1fr) auto;gap:12px;align-items:center;padding:12px 0;border-top:{{ s.bt }}">
+      <div style="display:flex;flex-direction:column;line-height:1.25"><span style="font-size:13px;font-weight:700;color:#A8A8A8">{{ s.wd }}</span><span style="font-size:14px;font-weight:700;color:#F4F4F2;font-variant-numeric:tabular-nums">{{ s.dt }}</span></div>
+      <div style="display:flex;flex-direction:column;gap:3px;min-width:0"><span style="font-size:15.5px;font-weight:700;color:#F4F4F2;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{{ s.t }}</span><span style="display:{{ s.bd }};align-self:flex-start;padding:2px 9px;border-radius:99px;background:#413D1E;color:#FFE400;font-size:12px;font-weight:700">Bestleistung</span></div>
+      <div style="display:flex;align-items:center;gap:10px"><span style="font-size:16px;font-weight:800;font-variant-numeric:tabular-nums;color:#F4F4F2">{{ s.m }} Min.</span><span style="min-width:40px;text-align:center;padding:3px 8px;border-radius:99px;background:{{ s.bg }};color:{{ s.fg }};font-size:13px;font-weight:800;font-variant-numeric:tabular-nums">{{ s.dl }}</span></div>
+    </div>
+  </sc-for>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script>
+class Component extends DCLogic {
+  renderVals() {
+    const A = [['Do', '03.12.', 'Salsa Party', 14, '+3', 1], ['Mo', '30.11.', 'Merengue Mix', 11, '+2'], ['Fr', '27.11.', 'Salsa Party', 9, '−3'], ['Mi', '25.11.', 'Reggaeton Burn', 12, '+4'], ['Mo', '23.11.', 'Latin Warm-up Flow', 8, '+2'], ['Fr', '20.11.', 'Cumbia Cooldown', 6, '±0'], ['Mi', '18.11.', 'Latin Warm-up Flow', 6, '±0']];
+    const n = +this.props.limit || 7;
+    return { rows: A.slice(0, n).map(([wd, dt, t, m, dl, best], i) => { const up = dl[0] === '+';
+      return { wd, dt, t, m, dl, bd: best ? 'inline-block' : 'none', bt: i === 0 ? 'none' : '1px solid #363636', bg: up ? '#243C32' : '#363636', fg: up ? '#5FD6A0' : '#A8A8A8' }; }) };
+  }
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<div style="width:100%;max-width:440px;display:flex;flex-direction:column;align-items:center;gap:18px">
+  <div style="display:flex;flex-direction:column;align-items:center;gap:12px;text-align:center">
+    <dc-import name="ZLogo" size="lg" hint-size="260px,72px"></dc-import>
+    <p style="margin:0;font-size:17px;line-height:1.4;color:#6B5F57;max-width:280px;text-wrap:pretty">Dein Zumba-Begleiter für gute Laune und kleine Schritte.</p>
+  </div>
+  <div style="width:100%;box-sizing:border-box;background:#FFFFFF;border:1px solid #ECE6DF;border-radius:28px;padding:22px 24px;box-shadow:0 24px 48px -28px rgba(120,60,30,0.35);display:flex;flex-direction:column;gap:18px">
+
+    <sc-if value="{{ v.login }}" hint-placeholder-val="{{ true }}">
+      <div style="display:flex;flex-direction:column;gap:4px"><h1 style="margin:0;font-size:28px;font-weight:800;letter-spacing:-0.02em;color:#2A211C">Anmelden</h1><p style="margin:0;font-size:16px;color:#6B5F57">Schön, dass du wieder da bist.</p></div>
+      <sc-if value="{{ v.error }}" hint-placeholder-val="{{ false }}">
+        <div role="alert" style="display:flex;gap:12px;align-items:flex-start;padding:14px;border-radius:16px;background:#FBE9EC;color:#8F1F2F">
+          <div style="flex:none;width:24px;height:24px;border-radius:50%;background:#B02A3B;color:#FFFFFF;font-weight:800;font-size:15px;display:flex;align-items:center;justify-content:center">!</div>
+          <div style="font-size:15px;line-height:1.4;font-weight:600">E-Mail oder Passwort stimmt nicht. Schau noch einmal drüber – das klappt gleich.</div>
+        </div>
+      </sc-if>
+      <div style="display:flex;flex-direction:column;gap:7px">
+        <span style="font-size:14px;font-weight:700;color:#2A211C">E-Mail-Adresse</span>
+        <div style="display:flex;align-items:center;gap:12px;height:56px;padding:0 16px;border-radius:16px;border:1.5px solid {{ fieldBorder }};background:#FFFFFF;color:#6B5F57"><dc-import name="ZIcon" kind="mail" size="22" hint-size="22px,22px"></dc-import><span style="font-size:16px;color:#2A211C">lena@beispiel.de</span></div>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:7px">
+        <span style="font-size:14px;font-weight:700;color:#2A211C">Passwort</span>
+        <div style="display:flex;align-items:center;gap:12px;height:56px;padding:0 6px 0 16px;border-radius:16px;border:1.5px solid {{ fieldBorder }};background:#FFFFFF;color:#6B5F57"><dc-import name="ZIcon" kind="lock" size="22" hint-size="22px,22px"></dc-import><span style="flex:1;font-size:16px;color:#2A211C;letter-spacing:{{ pwSpacing }}">{{ pwText }}</span><div style="width:44px;height:44px;border-radius:12px;display:flex;align-items:center;justify-content:center" aria-label="Passwort anzeigen"><dc-import name="ZIcon" kind="eye" size="22" hint-size="22px,22px"></dc-import></div></div>
+        <sc-if value="{{ v.error }}" hint-placeholder-val="{{ false }}"><span style="font-size:14px;color:#8F1F2F">Tippfehler passieren. Du kannst dein Passwort auch zurücksetzen.</span></sc-if>
+      </div>
+      <div style="display:flex;align-items:center;gap:12px;min-height:44px">
+        <div style="width:26px;height:26px;border-radius:8px;background:#D6402A;color:#FFFFFF;display:flex;align-items:center;justify-content:center"><dc-import name="ZIcon" kind="check" size="18" stroke="3" hint-size="18px,18px"></dc-import></div>
+        <span style="font-size:16px;color:#2A211C">Angemeldet bleiben</span>
+      </div>
+      <div style="height:56px;border-radius:18px;background:#D6402A;color:#FFFFFF;font-size:17px;font-weight:800;display:flex;align-items:center;justify-content:center;box-shadow:0 10px 20px -10px rgba(214,64,42,0.7)">Anmelden</div>
+      <div style="display:flex;justify-content:center"><a href="#" style="font-size:16px;font-weight:700;min-height:44px;display:flex;align-items:center">Passwort vergessen?</a></div>
+    </sc-if>
+
+    <sc-if value="{{ v.forgot }}" hint-placeholder-val="{{ false }}">
+      <div style="display:flex;flex-direction:column;gap:6px"><h1 style="margin:0;font-size:28px;font-weight:800;letter-spacing:-0.02em;color:#2A211C">Passwort zurücksetzen</h1><p style="margin:0;font-size:16px;line-height:1.45;color:#6B5F57;text-wrap:pretty">Gib die E-Mail-Adresse deines Kontos ein. Wir senden dir einen Link, mit dem du ein neues Passwort festlegst.</p></div>
+      <div style="display:flex;flex-direction:column;gap:7px">
+        <span style="font-size:14px;font-weight:700;color:#2A211C">E-Mail-Adresse</span>
+        <div style="display:flex;align-items:center;gap:12px;height:56px;padding:0 16px;border-radius:16px;border:2px solid #D6402A;background:#FFFFFF;color:#6B5F57"><dc-import name="ZIcon" kind="mail" size="22" hint-size="22px,22px"></dc-import><span style="font-size:16px;color:#2A211C">lena@beispiel.de</span></div>
+      </div>
+      <div style="height:56px;border-radius:18px;background:#D6402A;color:#FFFFFF;font-size:17px;font-weight:800;display:flex;align-items:center;justify-content:center;box-shadow:0 10px 20px -10px rgba(214,64,42,0.7)">Link zum Zurücksetzen senden</div>
+      <div style="display:flex;justify-content:center"><a href="#" style="font-size:16px;font-weight:700;min-height:44px;display:flex;align-items:center;gap:6px"><dc-import name="ZIcon" kind="chevL" size="18" hint-size="18px,18px"></dc-import>Zurück zur Anmeldung</a></div>
+    </sc-if>
+
+    <sc-if value="{{ v.sent }}" hint-placeholder-val="{{ false }}">
+      <div style="display:flex;flex-direction:column;align-items:center;gap:14px;text-align:center">
+        <div style="width:72px;height:72px;border-radius:50%;background:#E4F1EA;color:#2D6A51;display:flex;align-items:center;justify-content:center"><dc-import name="ZIcon" kind="mail" size="32" hint-size="32px,32px"></dc-import></div>
+        <h1 style="margin:0;font-size:28px;font-weight:800;letter-spacing:-0.02em;color:#2A211C">Schau in dein Postfach</h1>
+      </div>
+      <div role="status" style="display:flex;gap:12px;align-items:flex-start;padding:16px;border-radius:16px;background:#E4F1EA;color:#1F5440">
+        <div style="flex:none;width:24px;height:24px;border-radius:50%;background:#2D6A51;color:#FFFFFF;display:flex;align-items:center;justify-content:center"><dc-import name="ZIcon" kind="check" size="16" stroke="3" hint-size="16px,16px"></dc-import></div>
+        <div style="font-size:16px;line-height:1.45;font-weight:700">Falls ein Konto existiert, haben wir dir einen Link gesendet.</div>
+      </div>
+      <p style="margin:0;font-size:15px;line-height:1.45;color:#6B5F57;text-align:center;text-wrap:pretty">Nichts angekommen? Prüfe auch den Spam-Ordner. Der Link ist 60 Minuten gültig.</p>
+      <div style="height:52px;border-radius:16px;background:#F1EBE4;color:#6B5F57;font-size:16px;font-weight:700;display:flex;align-items:center;justify-content:center">Erneut senden in 0:45</div>
+      <div style="display:flex;justify-content:center"><a href="#" style="font-size:16px;font-weight:700;min-height:44px;display:flex;align-items:center;gap:6px"><dc-import name="ZIcon" kind="chevL" size="18" hint-size="18px,18px"></dc-import>Zurück zur Anmeldung</a></div>
+    </sc-if>
+
+    <sc-if value="{{ v.reset }}" hint-placeholder-val="{{ false }}">
+      <div style="display:flex;flex-direction:column;gap:6px"><h1 style="margin:0;font-size:28px;font-weight:800;letter-spacing:-0.02em;color:#2A211C">Neues Passwort festlegen</h1><p style="margin:0;font-size:16px;line-height:1.45;color:#6B5F57">Wähle ein Passwort mit mindestens 10 Zeichen.</p></div>
+      <div style="display:flex;flex-direction:column;gap:7px">
+        <span style="font-size:14px;font-weight:700;color:#2A211C">Neues Passwort</span>
+        <div style="display:flex;align-items:center;gap:12px;height:56px;padding:0 6px 0 16px;border-radius:16px;border:2px solid #D6402A;background:#FFFFFF;color:#6B5F57"><dc-import name="ZIcon" kind="lock" size="22" hint-size="22px,22px"></dc-import><span style="flex:1;font-size:16px;color:#2A211C;letter-spacing:2px">••••••••••••</span><div style="width:44px;height:44px;display:flex;align-items:center;justify-content:center"><dc-import name="ZIcon" kind="eyeoff" size="22" hint-size="22px,22px"></dc-import></div></div>
+        <div style="display:flex;gap:6px;margin-top:2px"><div style="flex:1;height:6px;border-radius:3px;background:#4A9373"></div><div style="flex:1;height:6px;border-radius:3px;background:#4A9373"></div><div style="flex:1;height:6px;border-radius:3px;background:#4A9373"></div><div style="flex:1;height:6px;border-radius:3px;background:#ECE6DF"></div></div>
+        <span style="font-size:14px;font-weight:600;color:#2D6A51">Stark – noch ein Sonderzeichen macht es perfekt.</span>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:7px">
+        <span style="font-size:14px;font-weight:700;color:#2A211C">Passwort wiederholen</span>
+        <div style="display:flex;align-items:center;gap:12px;height:56px;padding:0 16px;border-radius:16px;border:1.5px solid #4A9373;background:#FFFFFF;color:#6B5F57"><dc-import name="ZIcon" kind="lock" size="22" hint-size="22px,22px"></dc-import><span style="flex:1;font-size:16px;color:#2A211C;letter-spacing:2px">••••••••••••</span><span style="color:#2D6A51"><dc-import name="ZIcon" kind="check" size="22" stroke="3" hint-size="22px,22px"></dc-import></span></div>
+        <span style="font-size:14px;font-weight:600;color:#2D6A51">Stimmt überein.</span>
+      </div>
+      <div style="height:56px;border-radius:18px;background:#D6402A;color:#FFFFFF;font-size:17px;font-weight:800;display:flex;align-items:center;justify-content:center;box-shadow:0 10px 20px -10px rgba(214,64,42,0.7)">Passwort speichern</div>
+    </sc-if>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script>
+class Component extends DCLogic {
+  renderVals() {
+    const w = this.props.view || 'login', err = w === 'login-error';
+    return {
+      v: { login: w === 'login' || err, error: err, forgot: w === 'forgot', sent: w === 'sent', reset: w === 'reset' },
+      fieldBorder: err ? '#B02A3B' : '#C4B8AC',
+      pwText: err ? 'Passwort eingeben' : '••••••••••', pwSpacing: err ? '0' : '2px'
+    };
+  }
+}
+</script>
+</body>
+</html>

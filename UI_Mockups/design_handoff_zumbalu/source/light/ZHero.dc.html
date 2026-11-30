@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<div style="background:#FFFFFF;border:1px solid #ECE6DF;border-radius:28px;padding:20px;box-shadow:0 18px 36px -22px rgba(150,70,30,0.4);display:flex;flex-direction:column;gap:14px;box-sizing:border-box;width:100%">
+  <div style="display:flex;align-items:center;justify-content:space-between;gap:8px">
+    <span style="font-size:12.5px;font-weight:800;letter-spacing:0.08em;text-transform:uppercase;color:#A92E1B">Dein Vorschlag für heute</span>
+    <dc-import name="ZBadge" level="{{ r.level }}" hint-size="80px,26px"></dc-import>
+  </div>
+  <div style="display:flex;gap:14px;align-items:center">
+    <div style="width:60px;height:60px;border-radius:50%;background:{{ r.disc }};display:flex;align-items:center;justify-content:center;flex:none;box-shadow:inset 0 0 0 6px rgba(255,255,255,0.25)"><div style="width:18px;height:18px;border-radius:50%;background:#FAF8F5"></div></div>
+    <div style="min-width:0">
+      <div style="font-size:25px;font-weight:800;letter-spacing:-0.02em;color:#2A211C;line-height:1.15">{{ r.title }}</div>
+      <div style="font-size:14.5px;color:#6B5F57;margin-top:3px">{{ r.dvd }} · Länge {{ r.len }}</div>
+    </div>
+  </div>
+  <div style="font-size:14.5px;color:#4A3F38;font-style:italic">Notiz: „{{ r.note }}“</div>
+  <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;background:#FAF8F5;border-radius:20px;padding:14px 16px">
+    <div>
+      <div style="font-size:13px;font-weight:700;color:#6B5F57">Vorschlag</div>
+      <div style="font-size:42px;font-weight:800;line-height:1.05;font-variant-numeric:tabular-nums;color:#A92E1B;letter-spacing:-0.02em">{{ r.mins }}<span style="font-size:18px;letter-spacing:0"> Min.</span></div>
+      <div style="font-size:13.5px;color:#6B5F57">letztes Mal: {{ r.last }} Min.</div>
+    </div>
+    <div style="flex:1;max-width:128px;display:flex;flex-direction:column;gap:10px">
+      <div style="display:flex;flex-direction:column;gap:4px"><span style="font-size:12.5px;color:#6B5F57;font-weight:600">Letztes Mal</span><div style="height:10px;border-radius:5px;background:#ECE6DF"><div style="height:10px;border-radius:5px;background:#8F8378;width:{{ r.lastW }}%"></div></div></div>
+      <div style="display:flex;flex-direction:column;gap:4px"><span style="font-size:12.5px;color:#A92E1B;font-weight:700">Heute</span><div style="height:10px;border-radius:5px;background:#ECE6DF"><div style="height:10px;border-radius:5px;background:#D6402A;width:{{ r.sugW }}%"></div></div></div>
+    </div>
+  </div>
+  <div style="display:flex;flex-direction:column;gap:8px">
+    <span style="font-size:13px;font-weight:700;color:#6B5F57">Warum dieser Vorschlag?</span>
+    <sc-for list="{{ reasons }}" as="t" hint-placeholder-count="3">
+      <div style="display:flex;gap:10px;align-items:flex-start;font-size:14.5px;line-height:1.35;color:#2A211C"><div style="flex:none;width:20px;height:20px;border-radius:50%;background:#E4F1EA;color:#2D6A51;display:flex;align-items:center;justify-content:center"><dc-import name="ZIcon" kind="check" size="13" stroke="3" hint-size="13px,13px"></dc-import></div>{{ t }}</div>
+    </sc-for>
+  </div>
+  <div style="display:flex;gap:10px">
+    <div style="flex:1.4;height:56px;border-radius:18px;background:#D6402A;color:#FFFFFF;font-size:17px;font-weight:800;display:flex;align-items:center;justify-content:center;gap:10px;box-shadow:0 10px 20px -10px rgba(214,64,42,0.7)"><dc-import name="ZIcon" kind="play" size="20" hint-size="20px,20px"></dc-import>Timer starten</div>
+    <div style="flex:1;min-height:56px;border-radius:18px;background:#FCE9E3;color:#8F2616;font-size:13.5px;font-weight:800;line-height:1.2;display:flex;align-items:center;justify-content:center;text-align:center;padding:0 8px">5-Minuten-Einstieg</div>
+  </div>
+  <div style="display:flex;gap:10px">
+    <div style="flex:1;height:46px;border-radius:14px;border:1.5px solid #DDD3C9;display:flex;align-items:center;justify-content:center;font-size:14.5px;font-weight:700;color:#2A211C">Anderen Vorschlag</div>
+    <div style="flex:1;height:46px;border-radius:14px;border:1.5px solid #DDD3C9;display:flex;align-items:center;justify-content:center;font-size:14.5px;font-weight:700;color:#2A211C">Eigenes Video wählen</div>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script>
+class Component extends DCLogic {
+  renderVals() {
+    const R = {
+      high: { title: 'Salsa Party', dvd: 'DVD 1 · Track 3', level: 'mittel', len: '18 Min.', mins: 14, last: 11, disc: '#F0A92E', note: 'Choreo-Fokus ab Minute 4',
+        reasons: ['Schrittweise Steigerung: 11 → 14 Min. (+3 Min.)', 'Passt zu „Heute geht’s rund“', 'Abwechslung: seit 6 Tagen nicht getanzt'] },
+      low: { title: 'Latin Warm-up Flow', dvd: 'DVD 1 · Track 1', level: 'locker', len: '10 Min.', mins: 8, last: 11, disc: '#4A9373', note: 'Arme locker, einfach reinkommen',
+        reasons: ['Heute darf es leichter sein – 8 Min. zählen genauso', 'Locker / Einstieg passt zu „Heute wenig Energie“', 'Morgen steigern wir wieder in kleinen Schritten'] }
+    };
+    const r = Object.assign({}, R[this.props.mood || 'high']);
+    r.lastW = Math.round(r.last / 16 * 100); r.sugW = Math.round(r.mins / 16 * 100);
+    return { r, reasons: this.props.compact ? r.reasons.slice(0, 2) : r.reasons };
+  }
+}
+</script>
+</body>
+</html>

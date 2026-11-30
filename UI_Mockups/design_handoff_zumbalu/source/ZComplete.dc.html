@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<div style="display:flex;flex-direction:column;gap:14px;width:100%;box-sizing:border-box">
+  <div style="position:relative;display:flex;align-items:center;gap:18px">
+    <sc-for list="{{ confetti }}" as="c" hint-placeholder-count="10"><div style="position:absolute;left:{{ c.x }}%;top:{{ c.y }}px;width:{{ c.s }}px;height:{{ c.h }}px;border-radius:{{ c.r }};background:{{ c.c }};transform:rotate({{ c.a }}deg);opacity:0.9"></div></sc-for>
+    <div style="position:relative;width:132px;height:132px;flex:none">
+      <dc-import name="ZRing" size="132" progress="1" width="13" color="#14A76C" track="#243C32" hint-size="132px,132px"></dc-import>
+      <div style="position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center"><span style="font-size:46px;font-weight:800;line-height:1;letter-spacing:-0.03em;font-variant-numeric:tabular-nums;color:#F4F4F2">14</span><span style="font-size:14px;font-weight:700;color:#A8A8A8">Min. aktiv</span></div>
+    </div>
+    <div style="display:flex;flex-direction:column;gap:8px;min-width:0;position:relative">
+      <div style="font-size:34px;font-weight:800;letter-spacing:-0.03em;line-height:1;color:#FF8A5C">Geschafft!</div>
+      <div style="font-size:14.5px;color:#A8A8A8">Salsa Party · aktiv getanzt</div>
+      <div style="align-self:flex-start;padding:6px 12px;border-radius:14px;background:#243C32;color:#5FD6A0;font-size:14px;font-weight:800;line-height:1.3">+3 Minuten mehr als beim letzten Mal!</div>
+    </div>
+  </div>
+  <div style="display:flex;gap:8px">
+    <div style="flex:1;border-radius:16px;background:#272727;border:1px solid #383838;padding:10px 12px;display:flex;flex-direction:column;gap:2px"><span style="font-size:12.5px;color:#A8A8A8">Letztes Mal</span><span style="font-size:18px;font-weight:800;font-variant-numeric:tabular-nums;color:#F4F4F2">11 Min.</span></div>
+    <div style="flex:1;border-radius:16px;background:#272727;border:1px solid #383838;padding:10px 12px;display:flex;flex-direction:column;gap:2px"><span style="font-size:12.5px;color:#A8A8A8">Bestleistung bisher</span><span style="font-size:18px;font-weight:800;font-variant-numeric:tabular-nums;color:#F4F4F2">12 Min.</span></div>
+    <div style="flex:1;border-radius:16px;background:#413D1E;padding:10px 12px;display:flex;flex-direction:column;gap:2px"><span style="font-size:12.5px;font-weight:700;color:#FFE400;display:flex;align-items:center;gap:4px"><dc-import name="ZIcon" kind="spark" size="12" hint-size="12px,12px"></dc-import>Neue Bestmarke</span><span style="font-size:18px;font-weight:800;font-variant-numeric:tabular-nums;color:#FFE400">14 Min.</span></div>
+  </div>
+  <div style="border-radius:20px;background:#272727;border:1px solid #383838;padding:12px 14px;display:flex;flex-direction:column;gap:8px">
+    <div style="display:flex;justify-content:space-between;align-items:baseline"><span style="font-size:14.5px;font-weight:800;color:#F4F4F2">Stimmung danach</span><span style="font-size:13px;color:#5FD6A0;font-weight:700">Vorher 3 → jetzt 4</span></div>
+    <div style="display:flex;justify-content:space-between">
+      <sc-for list="{{ mood }}" as="m" hint-placeholder-count="5"><div style="width:44px;height:44px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:17px;font-weight:800;font-variant-numeric:tabular-nums;background:{{ m.bg }};color:{{ m.fg }};border:1.5px solid {{ m.bd }}">{{ m.n }}</div></sc-for>
+    </div>
+    <div style="display:flex;justify-content:space-between;font-size:12.5px;color:#A8A8A8"><span>Erschöpft</span><span>Energiegeladen</span></div>
+  </div>
+  <div style="border-radius:20px;background:#413D1E;padding:14px 16px;display:flex;flex-direction:column;gap:6px;color:#CFCFCF;font-variant-numeric:tabular-nums">
+    <div style="display:flex;justify-content:space-between;align-items:baseline"><span style="font-size:14.5px;font-weight:800;color:#FFE400">Punkte verdient</span><span style="font-size:26px;font-weight:800;letter-spacing:-0.02em;color:#FFE400">+140 Pkt.</span></div>
+    <div style="display:flex;justify-content:space-between;font-size:14px"><span>14 aktive Minuten</span><span style="font-weight:700">+70</span></div>
+    <div style="display:flex;justify-content:space-between;font-size:14px"><span>Steigerungsbonus (+3 Min.)</span><span style="font-weight:700">+30</span></div>
+    <div style="display:flex;justify-content:space-between;font-size:14px"><span>Wochenrhythmus (3. Tag)</span><span style="font-weight:700">+40</span></div>
+    <div style="height:10px;border-radius:5px;background:rgba(0,0,0,0.3);margin-top:6px"><div style="width:75%;height:10px;border-radius:5px;background:#FFE400"></div></div>
+    <span style="font-size:13.5px;color:#A8A8A8">600 / 800 Pkt. bis „Neues Workout-Top“</span>
+  </div>
+  <div style="display:flex;flex-direction:column;gap:8px">
+    <div style="min-height:60px;border-radius:18px;background:#FF652F;color:#1B1B1B;display:flex;align-items:center;justify-content:center;gap:12px;box-shadow:0 10px 20px -10px rgba(255,101,47,0.7)"><dc-import name="ZIcon" kind="gift" size="24" hint-size="24px,24px"></dc-import><div style="display:flex;flex-direction:column;line-height:1.25"><span style="font-size:17px;font-weight:800">Belohnung einlösen</span><span style="font-size:13px;font-weight:600">Spezial-Kaffee / Snack · 200 Pkt.</span></div></div>
+    <div style="height:50px;border-radius:16px;border:1.5px solid #4A4A4A;color:#F4F4F2;font-size:16px;font-weight:700;display:flex;align-items:center;justify-content:center">Zurück zu Heute</div>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script>
+class Component extends DCLogic {
+  renderVals() {
+    const cols = ['#FF652F', '#FFE400', '#14A76C'];
+    const C = [[2, 4, 10, 10, '50%', 0], [14, 0, 12, 5, '3px', 30], [44, -6, 9, 9, '2px', 45], [58, 6, 8, 8, '50%', 0], [70, -4, 12, 5, '3px', -30], [84, 4, 10, 10, '2px', 20], [92, 28, 8, 8, '50%', 0], [4, 96, 9, 9, '2px', 35], [96, 70, 11, 5, '3px', 60], [38, 120, 8, 8, '50%', 0]];
+    return {
+      confetti: C.map(([x, y, s, h, r, a], i) => ({ x, y, s, h, r, a, c: cols[i % 3] })),
+      mood: [1, 2, 3, 4, 5].map(n => { const on = n === 4, was = n === 3; return { n, bg: on ? '#FF652F' : '#272727', fg: on ? '#272727' : '#F4F4F2', bd: on ? '#FF652F' : was ? '#14A76C' : '#4A4A4A' }; })
+    };
+  }
+}
+</script>
+</body>
+</html>

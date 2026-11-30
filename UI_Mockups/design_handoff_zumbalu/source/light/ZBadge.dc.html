@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<span style="display:inline-flex;align-items:center;gap:7px;padding:{{ pad }};border-radius:99px;background:{{ bg }};color:{{ fg }};font-size:{{ fs }}px;font-weight:700;white-space:nowrap;line-height:1.2">
+  <span style="display:inline-flex;gap:3px"><sc-for list="{{ dots }}" as="d" hint-placeholder-count="3"><span style="width:6px;height:6px;border-radius:50%;background:{{ d.c }}"></span></sc-for></span>{{ label }}
+</span>
+</x-dc>
+<script type="text/x-dc" data-dc-script>
+class Component extends DCLogic {
+  renderVals() {
+    const p = this.props;
+    const C = {
+      locker: { bg: '#E4F1EA', fg: '#2D6A51', n: 1, s: 'Locker', l: 'Locker / Einstieg' },
+      mittel: { bg: '#FDF1D6', fg: '#835400', n: 2, s: 'Mittel', l: 'Mittel' },
+      power: { bg: '#FCE9E3', fg: '#A92E1B', n: 3, s: 'Power', l: 'Power / Choreo' }
+    }[p.level || 'mittel'];
+    const md = p.size === 'md';
+    return {
+      bg: C.bg, fg: C.fg, label: p.full ? C.l : C.s, fs: md ? 14 : 12.5, pad: md ? '6px 12px' : '4px 10px',
+      dots: [0, 1, 2].map(i => ({ c: i < C.n ? C.fg : 'rgba(42,33,28,0.16)' }))
+    };
+  }
+}
+</script>
+</body>
+</html>
