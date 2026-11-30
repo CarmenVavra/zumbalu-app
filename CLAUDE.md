@@ -96,7 +96,7 @@ Design source of truth: `UI_Mockups/design_handoff_zumbalu/` (README + screensho
 | First setup | `composer install && npm install && cp .env.example .env && php artisan key:generate && php artisan migrate --seed` |
 | Start (Windows) | `start.bat` → Laravel on **8222** (or next free port, printed in terminal), Vite, queue listener. PIDs in `storage/app/dev-pids.json` |
 | Stop (Windows) | `stop.bat` → kills only those PID trees, removes `public/hot` |
-| Deploy | `./deploy.sh` (config in `.deploy.env`, see header of the script) |
+| Deploy (netcup, https://zumbalu.caryssa.at) | `./deploy.sh` (Git Bash). One-time: `./deploy.sh --setup`. Config in `.deploy.env`, details in `DEPLOYMENT.md`. Document root: `zumbalu.caryssa.at/app/public` (symlink to the active release). Never runs `db:seed` in production. |
 | Create account (no public sign-up) | `php artisan zumbalu:create-user "Name" mail@example.de` |
 | Demo login (seeder) | see `database/seeders/DatabaseSeeder.php` (password overridable via `DEMO_PASSWORD`) |
 | Tests / style / static analysis | `php artisan test` · `./vendor/bin/pint` · `./vendor/bin/phpstan analyse` |
@@ -115,8 +115,8 @@ Design source of truth: `UI_Mockups/design_handoff_zumbalu/` (README + screensho
 - **Views**: layouts in `resources/views/components/layouts` (app: bottom nav < md, rail md–xl, sidebar ≥ xl). Reusable components: `x-icon`, `x-logo`, `x-badge`, `x-disc`, `x-dialog` (dialog | sheet | drawer, focus trap, Esc/scrim close), `x-dvd-card`, `x-reward-card`, `x-minutes-chart`, `x-stat-tile`, `x-progress-bar`, `x-empty-state`. Create/edit forms are server-rendered drawers on `/…/neu` and `/…/{id}/bearbeiten` routes.
 - **Alpine** (`resources/js/app.js`, `timer.js`): `dialog`, `passwordField`, `cooldown`, `stepper`, `moodAfter`, `toasts`, `workoutTimer` (Wake Lock, ring, second yellow lap > 100 %).
 - **PWA**: `public/manifest.webmanifest`, `public/sw.js` (network-first pages with `offline.html` fallback, cache-first `/build` + `/app-icons`), icons in `public/app-icons/` (never `icons/`).
-- **Legal**: `/impressum`, `/datenschutz` read `config/legal.php` ← `LEGAL_*` in `.env` (placeholders must be filled before go-live).
-- **Queue**: password reset mail is queued (`ResetPasswordNotification`). Locally `start.bat` runs `queue:listen`; on netcup the scheduler runs `queue:work --stop-when-empty` every minute (cronjob, see `deploy.sh`).
+- **Legal** (private person, non-commercial): `/impressum`, `/datenschutz` read `config/legal.php` ← `LEGAL_NAME`, optional `LEGAL_ADDRESS`, `LEGAL_ZIP_CITY`, `LEGAL_COUNTRY`, `LEGAL_EMAIL`, `LEGAL_HOSTER` in `.env`. Intentionally no street, phone, company or VAT ID.
+- **Queue**: password reset mail implements `ShouldQueue`. Locally `start.bat` runs `queue:listen` (database driver); on netcup `QUEUE_CONNECTION=sync` sends immediately (no worker on webhosting).
 
 ## Blade gotchas (learned the hard way)
 

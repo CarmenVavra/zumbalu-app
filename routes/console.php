@@ -1,9 +1,4 @@
 <?php
 
-use Illuminate\Support\Facades\Schedule;
-
-// Shared hosting (netcup) has no long-running worker: process queued mails
-// once per minute via the scheduler cronjob (see deploy.sh).
-Schedule::command('queue:work --stop-when-empty --tries=3 --max-time=50')
-    ->everyMinute()
-    ->withoutOverlapping();
+// No scheduled tasks. In production QUEUE_CONNECTION=sync sends mails immediately
+// (netcup webhosting has no long-running queue worker); locally start.bat runs queue:listen.

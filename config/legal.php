@@ -2,23 +2,22 @@
 
 /*
 |--------------------------------------------------------------------------
-| LEGAL – Angaben für Impressum & Datenschutzerklärung
+| LEGAL – Angaben für Impressum & Datenschutzerklärung (Privatperson)
 |--------------------------------------------------------------------------
+| Alle Werte kommen aus der .env (LEGAL_*). Vor dem Go-Live zwingend
+| mit den echten Angaben befüllen. Bewusst ohne Firma, Straße,
+| Telefonnummer und USt-IdNr. – Zumbalu ist ein privates, nicht
+| kommerzielles Projekt.
 |
-| Alle Werte werden über die .env gepflegt (LEGAL_*). Vor dem Go-Live
-| müssen die Platzhalter durch echte Angaben ersetzt werden.
-|
+| LEGAL_ADDRESS ist optional: Bleibt es leer, erscheinen nur PLZ/Ort.
+| Hier kann z. B. eine c/o- oder Impressums-Service-Anschrift stehen.
 */
 
 return [
-    'company' => env('LEGAL_COMPANY', '[LEGAL_COMPANY]'),
-    'owner' => env('LEGAL_OWNER', '[LEGAL_OWNER]'),
-    'street' => env('LEGAL_STREET', '[LEGAL_STREET]'),
-    'zip_city' => env('LEGAL_ZIP_CITY', '[LEGAL_ZIP_CITY]'),
-    'country' => env('LEGAL_COUNTRY', 'Deutschland'),
-    'email' => env('LEGAL_EMAIL', '[LEGAL_EMAIL]'),
-    'phone' => env('LEGAL_PHONE'),
-    'vat_id' => env('LEGAL_VAT_ID'),
-    'responsible_content' => env('LEGAL_RESPONSIBLE_CONTENT', '[LEGAL_RESPONSIBLE_CONTENT]'),
-    'hoster' => env('LEGAL_HOSTER', '[LEGAL_HOSTER]'),
+    'name' => env('LEGAL_NAME', '[LEGAL: Vorname Nachname]'),
+    'address' => env('LEGAL_ADDRESS'),
+    'zip_city' => env('LEGAL_ZIP_CITY', '[LEGAL: PLZ Ort]'),
+    'country' => env('LEGAL_COUNTRY', 'Österreich'),
+    'email' => env('LEGAL_EMAIL', '[LEGAL: kontakt@example.at]'),
+    'hoster' => env('LEGAL_HOSTER', 'netcup GmbH, Daimlerstraße 25, 76185 Karlsruhe, Deutschland'),
 ];

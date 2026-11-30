@@ -84,10 +84,37 @@ class PagesTest extends TestCase
 
     public function test_legal_pages_are_public_and_use_legal_config(): void
     {
-        config(['legal.company' => 'Zumbalu Testfirma']);
+        config(['legal' => [
+            'name' => 'Erika Muster',
+            'address' => null,
+            'zip_city' => '1230 Wien',
+            'country' => 'Österreich',
+            'email' => 'kontakt@example.at',
+            'hoster' => 'netcup GmbH',
+        ]]);
 
-        $this->get(route('legal.imprint'))->assertOk()->assertSee('Impressum')->assertSee('Zumbalu Testfirma');
-        $this->get(route('legal.privacy'))->assertOk()->assertSee('Datenschutzerklärung')->assertSee('Zumbalu Testfirma');
+        $this->get(route('legal.imprint'))
+            ->assertOk()
+            ->assertSee('Impressum')
+            ->assertSee('Erika Muster')
+            ->assertSee('1230 Wien')
+            ->assertSee('kontakt@example.at')
+            ->assertSee('privates, nicht kommerzielles Projekt')
+            ->assertDontSee('Telefon')
+            ->assertDontSee('USt');
+
+        $this->get(route('legal.privacy'))
+            ->assertOk()
+            ->assertSee('Datenschutzerklärung')
+            ->assertSee('Erika Muster')
+            ->assertSee('netcup GmbH');
+    }
+
+    public function test_optional_legal_address_is_shown_when_set(): void
+    {
+        config(['legal.address' => 'c/o Impressum-Service, Beispielgasse 1']);
+
+        $this->get(route('legal.imprint'))->assertSee('c/o Impressum-Service, Beispielgasse 1');
     }
 
     public function test_pwa_files_exist_and_icon_folder_is_not_named_icons(): void
