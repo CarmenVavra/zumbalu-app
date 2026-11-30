@@ -1,5 +1,5 @@
 # Zumbalu - local development start (called by start.bat)
-# Starts: Laravel server (port 8222 or next free port), Vite dev server, queue worker.
+# Starts: Laravel server (port 8222 or next free port), Vite dev server (fixed port 6850), queue worker.
 # PIDs are written to storage\app\dev-pids.json so stop.bat only stops these processes.
 
 $ErrorActionPreference = 'Stop'

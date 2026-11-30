@@ -19,6 +19,10 @@ if (-not (Test-Path $pidFile)) {
     Remove-Item $pidFile -Force
 }
 
+# Fallback: Vite (6850) und Server (8222) ueber ihre Ports beenden, falls sie nicht mehr in der PID-Datei stehen.
+Get-NetTCPConnection -LocalPort 8222,6850 -State Listen -ErrorAction SilentlyContinue |
+    ForEach-Object { Stop-Process -Id $_.OwningProcess -Force -ErrorAction SilentlyContinue }
+
 # Vite writes public\hot while running; remove it so built assets are used again.
 $hot = Join-Path $root 'public\hot'
 if (Test-Path $hot) { Remove-Item $hot -Force }
