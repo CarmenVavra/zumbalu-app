@@ -4,6 +4,7 @@
         $indexUrl = route('dvds.index', $query);
     @endphp
 
+    <div data-catalog>
     <div class="flex items-center justify-between gap-4">
         <h1 class="h1">DVD-Katalog</h1>
         <div class="flex items-center gap-3">
@@ -33,11 +34,11 @@
     </form>
 
     {{-- Filter chips --}}
-    <nav aria-label="Nach Schwierigkeit filtern" class="-mx-5 mt-4 overflow-x-auto px-5 md:mx-0 md:px-0">
+    <nav data-catalog-chips aria-label="Nach Schwierigkeit filtern" class="-mx-5 mt-4 overflow-x-auto px-5 md:mx-0 md:px-0">
         <ul class="flex gap-2.5">
             <li>
                 <a href="{{ route('dvds.index', array_filter(['q' => $search, 'sort' => $query['sort'] ?? null])) }}"
-                   class="chip whitespace-nowrap {{ $difficulty ? '' : 'chip-active' }}" @if (! $difficulty) aria-current="true" @endif>
+                   data-catalog-filter class="chip whitespace-nowrap {{ $difficulty ? '' : 'chip-active' }}" @if (! $difficulty) aria-current="true" @endif>
                     Alle ({{ $totalCount }})
                 </a>
             </li>
@@ -45,7 +46,7 @@
                 @php $active = $difficulty === $option; @endphp
                 <li>
                     <a href="{{ route('dvds.index', array_filter(['q' => $search, 'difficulty' => $option->value, 'sort' => $query['sort'] ?? null])) }}"
-                       class="chip whitespace-nowrap {{ $active ? 'chip-active' : '' }}" @if ($active) aria-current="true" @endif>
+                       data-catalog-filter class="chip whitespace-nowrap {{ $active ? 'chip-active' : '' }}" @if ($active) aria-current="true" @endif>
                         {{ $option->label() }} <span class="sr-only">({{ (int) ($counts[$option->value] ?? 0) }})</span>
                     </a>
                 </li>
@@ -91,6 +92,8 @@
             @endforeach
         </div>
     @endif
+
+    </div>
 
     {{-- Create / edit drawer --}}
     @if ($editing)

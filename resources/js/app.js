@@ -2,6 +2,7 @@ import './bootstrap';
 import Alpine from 'alpinejs';
 import focus from '@alpinejs/focus';
 import { workoutTimer } from './timer';
+import { initCatalogFilter } from './catalog-filter';
 
 Alpine.plugin(focus);
 
@@ -116,6 +117,7 @@ Alpine.data('workoutTimer', workoutTimer);
 
 window.Alpine = Alpine;
 Alpine.start();
+initCatalogFilter();
 
 // PWA: register the service worker (offline shell).
 if ('serviceWorker' in navigator && window.location.protocol !== 'file:') {
