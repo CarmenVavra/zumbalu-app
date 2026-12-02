@@ -9,7 +9,7 @@
         <fieldset class="card p-5 md:p-6">
             <legend class="sr-only">Video wählen</legend>
             <p class="text-[17px] font-extrabold" aria-hidden="true">Video wählen</p>
-            <div class="mt-4 grid gap-2.5 md:grid-cols-2">
+            <div class="mt-4 grid grid-cols-1 gap-2.5 md:grid-cols-2">
                 <label class="flex min-h-16 cursor-pointer items-center gap-3 rounded-[18px] border border-line bg-bg p-3 has-[:checked]:border-orange has-[:checked]:bg-orange-tint">
                     <input type="radio" name="dvd_video_id" value="" class="sr-only" @checked($selectedId === null)>
                     <x-disc :size="40" />

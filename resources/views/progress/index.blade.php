@@ -49,7 +49,7 @@
                     <a href="{{ route('today') }}" class="btn-primary"><x-icon name="play" :size="18" /> Los geht's</a>
                 </x-empty-state>
             @else
-                <div class="mt-4 grid items-start gap-4 xl:grid-cols-[1.5fr_1fr] xl:gap-5">
+                <div class="mt-4 grid grid-cols-1 items-start gap-4 xl:grid-cols-[minmax(0,1.5fr)_minmax(0,1fr)] xl:gap-5">
                     <section class="card p-5" aria-labelledby="chart-title">
                         <h3 id="chart-title" class="text-[17px] font-extrabold">Aktive Minuten pro Session</h3>
                         @if ($overall['count'] >= 2 && $chartSessions->isNotEmpty())
@@ -100,8 +100,8 @@
         <section id="panel-belohnungen" role="tabpanel" aria-labelledby="tab-belohnungen" class="mt-5 md:mt-8 xl:mt-5 {{ $panelClass }}"
                  data-active="{{ $tab === 'belohnungen' ? 'true' : 'false' }}" :data-active="(tab === 'belohnungen').toString()">
             <h2 class="sr-only">Belohnungen</h2>
-            <div class="grid items-start gap-4 md:grid-cols-[1fr_1.2fr] xl:gap-5">
-                <div class="grid gap-4">
+            <div class="grid grid-cols-1 items-start gap-4 md:grid-cols-[minmax(0,1fr)_minmax(0,1.2fr)] xl:gap-5">
+                <div class="grid grid-cols-1 gap-4">
                     <section class="rounded-[24px] border border-yellow/30 bg-yellow-tint p-5" aria-labelledby="balance-title">
                         <h3 id="balance-title" class="text-[15px] font-extrabold text-yellow">Dein Guthaben</h3>
                         <p class="tabular mt-1 text-[56px] font-extrabold leading-none tracking-[-0.03em] text-yellow">
@@ -143,7 +143,7 @@
                             <x-icon name="plus" :size="18" /> Neue Belohnung
                         </a>
                     </div>
-                    <div class="mt-3 grid gap-3">
+                    <div class="mt-3 grid grid-cols-1 gap-3">
                         @forelse ($rewards as $reward)
                             <x-reward-card :reward="$reward" :balance="$balance" />
                         @empty

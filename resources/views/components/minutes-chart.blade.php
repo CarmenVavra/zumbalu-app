@@ -27,7 +27,7 @@
                 $color = $isLatest ? 'bg-orange' : ($isBest ? 'bg-yellow' : 'bg-green');
                 $labelColor = $isLatest ? 'text-orange-text' : 'text-yellow';
             @endphp
-            <div class="relative z-10 flex flex-1 flex-col items-center justify-end" aria-hidden="true">
+            <div class="relative z-10 flex min-w-0 flex-1 flex-col items-center justify-end" aria-hidden="true">
                 <div class="flex h-[200px] w-full flex-col justify-end">
                     @if ($isLatest || $isBest)
                         <span class="tabular mb-1 text-center text-[13px] font-extrabold {{ $labelColor }}">{{ $minutes }}</span>

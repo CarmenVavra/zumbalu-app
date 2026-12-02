@@ -1,6 +1,6 @@
 /**
  * DVD catalog filter chips: swap the catalog without a full page reload.
- * Avoids the flash, the scroll jump and the chip bar snapping back on phones.
+ * Avoids the flash and the scroll jump of a full page load.
  * Without JS (or on any fetch error) the chips stay plain links.
  */
 async function loadCatalog(url, { push = true } = {}) {
@@ -14,10 +14,7 @@ async function loadCatalog(url, { push = true } = {}) {
     const next = doc.querySelector('[data-catalog]');
     if (!next) throw new Error('catalog markup missing');
 
-    const chipScroll = current.querySelector('[data-catalog-chips]')?.scrollLeft ?? 0;
     current.replaceWith(next);
-    const chips = next.querySelector('[data-catalog-chips]');
-    if (chips) chips.scrollLeft = chipScroll;
 
     if (push) history.pushState({ catalog: true }, '', url);
     document.title = doc.title;

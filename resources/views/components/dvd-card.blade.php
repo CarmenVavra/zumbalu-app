@@ -5,7 +5,7 @@
     $lastMinutes = $video->lastMinutes();
     $editUrl = route('dvds.edit', ['video' => $video] + request()->only('q', 'difficulty', 'sort'));
 @endphp
-<article {{ $attributes->merge(['class' => 'card relative']) }} aria-labelledby="video-{{ $video->id }}-title">
+<article {{ $attributes->merge(['class' => 'card relative min-w-0']) }} aria-labelledby="video-{{ $video->id }}-title">
     {{-- Mobile: compact row (whole row opens the edit sheet) --}}
     <div class="flex gap-3.5 p-4 md:hidden">
         <x-disc :difficulty="$video->difficulty" :size="48" />

@@ -69,6 +69,11 @@
         font-size: 15px;
     }
 
+    /* Browsers give fieldsets min-width: min-content, so long titles would widen the page on phones. */
+    fieldset {
+        min-width: 0;
+    }
+
     :focus-visible {
         outline: 2px solid var(--color-orange);
         outline-offset: 2px;
